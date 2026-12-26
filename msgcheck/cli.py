@@ -28,11 +28,11 @@ def build_parser():
         description="离线校验/解析旧私有帧、JT/T 808（2013参考旧头、2019）及 JT/T 1078 报批稿终端信令。",
         epilog="示例：\n"
                "  python frame_check.py \"7E ...\"\n"
-               "  python frame_check.py -f capture.txt                 # 默认：人读诊断摘要\n"
-               "  python frame_check.py -f log.txt --protocol jt808 --version auto\n"
+               "  python frame_check.py -f sample.rtf                  # 默认：RTF/日志批量总览\n"
+               "  python frame_check.py -f sample.txt --protocol jt808 --version auto\n"
                "  python frame_check.py -f log.txt --protocol jt808 --profile jt1078-signal\n"
                "  python frame_check.py -f log.txt --detail --full      # 完整字段证据\n"
-               "  仅支持文本十六进制/既有串口日志前缀；--raw 读取原始字节，不解析 pcap。",
+               "  支持 RTF/文本十六进制/串口及 Text/Hand 日志；--raw 读取原始字节，不解析 pcap。",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     ap.add_argument("data", nargs="*", help="十六进制报文、既有串口日志行，或已是文件路径的输入")
