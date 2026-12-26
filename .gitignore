@@ -1,0 +1,43 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Real logs, private samples and sensitive material must stay outside Git.
+*.rtf
+*.rft
+*.pcap
+*.pcapng
+*.log
+monitorLog/
+backup/
+private_*
+*.pem
+*.key
+*.pfx
+*.p12
+.env
+.env.*
+
+# Builds, binaries and packaged releases (distributed separately if approved).
+build/
+dist/
+out/
+程序/
+*.spec
+*.exe
+*.dll
+*.pyd
+*.so
+*.pyz
+*.zip
+*.7z
+
+# Local editor/OS files
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
