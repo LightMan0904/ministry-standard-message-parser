@@ -17,8 +17,7 @@ from .inputs import (
 )
 from .render.jsonout import render_json
 from .render.text import render_text
-from .insight.build import build_insight
-from .insight.render import render_brief, render_json_v2
+from .insight.export import build_export_insight, export_json_text
 from .insight.bulk import analyze_capture, render_bulk_brief
 
 
@@ -173,8 +172,9 @@ def main(argv=None) -> int:
         report.exit_code = 2
         if any(d.severity == "error" for d in report.diagnostics):
             report.exit_code = 2
-    insight = build_insight(report, captures, protocol=args.protocol,
-                             version=args.version, profile=args.profile)
+    insight = build_export_insight(captures, protocol=args.protocol,
+                                   version=args.version, profile=args.profile,
+                                   report=report)
     bulk_reports = [analyze_capture(c, protocol=args.protocol,
                                     version=args.version, profile=args.profile)
                     for c in captures]
@@ -182,7 +182,7 @@ def main(argv=None) -> int:
         if args.json_version == "1":
             text = render_json(report) + "\n"
         else:
-            text = render_json_v2(insight) + "\n"
+            text = export_json_text(insight)
     elif args.detail or args.full:
         color = (not args.no_color and not os.environ.get("NO_COLOR")
                  and bool(getattr(sys.stdout, "isatty", lambda: False)()))

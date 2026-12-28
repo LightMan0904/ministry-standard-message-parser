@@ -1,4 +1,4 @@
-"""Small, independent RTF reader for serial-log wrappers (V0.9.1).
+"""Small, independent RTF reader for serial-log wrappers (V0.9.2).
 
 The RTF container is treated as presentation only.  This module extracts its
 plain text in memory and never creates a temp file or cache.  It is written
