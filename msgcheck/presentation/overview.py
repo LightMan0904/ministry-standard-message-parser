@@ -18,6 +18,7 @@ _FILTER_DESCRIPTIONS = {
     "status:fail": "校验失败",
     "status:attention": "需注意帧",
     "status:structural": "仅结构解码",
+    "status:reference": "参考语义(1078)",
     "status:ok": "完整通过",
     "integrity:pass": "完整",
     "finding:error": "确定错误",
@@ -109,12 +110,14 @@ def build_overview(rows, report, *, show_all_unknowns: bool = False) -> Overview
     groups.append(OverviewGroup("消息类型", "type", tuple(type_rows)))
 
     # 2. Frame status
-    status_specs = (
+    status_specs = [
         ("校验失败", "fail", "status:fail", "danger", "错误"),
         ("需注意帧", "attention", "status:attention", "warn", "注意"),
         ("仅结构解码", "structural", "status:structural", "", ""),
         ("完整通过", "ok", "status:ok", "", ""),
-    )
+    ]
+    if any(r.status == "reference" for r in rows):
+        status_specs.insert(3, ("参考语义(1078)", "reference", "status:reference", "", ""))
     status_rows = []
     for label, skey, fkey, tone, tag in status_specs:
         n = sum(1 for r in rows if r.status == skey)

@@ -14,7 +14,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .. import APP_NAME, PRODUCT_STAGE, VERSION
+from .. import APP_NAME, VERSION
 from ..presentation import (
     BYTE_DELIMITER_NOTE, EventDetail, MetricChip, Overview,
     ReadingRow, field_for_byte, find_field_for_span, hex_note_for_byte,
@@ -712,8 +712,7 @@ class WelcomeView(QFrame):
         title_row.setSpacing(6)
         self.title_label = QLabel(APP_NAME, card)
         self.title_label.setObjectName("welcomeTitle")
-        self.version_label = QLabel(
-            f"V{VERSION} {PRODUCT_STAGE} · 离线", card)
+        self.version_label = QLabel(f"V{VERSION} · 离线", card)
         self.version_label.setObjectName("welcomeTitleVersion")
         self.version_label.setAlignment(
             Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignBottom)
@@ -1716,6 +1715,8 @@ class OverviewPanel(QFrame):
 
 
 class StatusBar(QFrame):
+    historyClicked = Signal()
+
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
         self.setObjectName("statusBar")
@@ -1730,9 +1731,17 @@ class StatusBar(QFrame):
         self.mid_label.setObjectName("statusMid")
         self.right_label = QLabel("", self)
         self.right_label.setObjectName("statusRight")
+        self.right_label.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.right_label.setToolTip("点击查看版本更新记录")
+        self.right_label.mousePressEvent = self._on_right_press
         lay.addWidget(self.left_label, 1)
         lay.addWidget(self.mid_label, 0)
         lay.addWidget(self.right_label, 0)
+
+    def _on_right_press(self, event) -> None:
+        if event.button() == Qt.MouseButton.LeftButton:
+            self.historyClicked.emit()
+        event.accept()
 
     def set_left(self, text: str) -> None:
         self.left_label.setText(text)

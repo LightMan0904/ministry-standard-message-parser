@@ -50,20 +50,38 @@ def _vendor_or_reserved_name(message_id: int) -> str:
     return ""
 
 
+def _resolve_schema(schema_version: str, message_id: int, profile: str):
+    """Return (schema, is_reference) for a JT808 body under the given profile.
+
+    ``core`` only knows the 808 registry.  ``jt1078-signal`` explicitly puts
+    the 1078 report-for-approval signalling table in front.  ``auto`` keeps
+    core semantics for every message the 808 registry knows and falls back
+    to the 1078 reference signalling table only for IDs core does not know.
+    """
+    if schema_version not in (SCHEMA_2013, SCHEMA_2019):
+        return None, False
+    schema_obj = get_schema(schema_version, message_id)
+    if schema_obj is not None:
+        return schema_obj, False
+    if profile in (JTT1078_PROFILE, "auto"):
+        from .jt1078.signaling import get_extension_schema
+        schema_obj = get_extension_schema(schema_version, message_id, JTT1078_PROFILE)
+        if schema_obj is not None:
+            return schema_obj, True
+    return None, False
+
+
 def decode_body_for(*, message_id: int, schema_version: str, body: bytes,
                     profile: str = "core", envelope: str = "",
                     base_offset: int = 0):
     """Return BodyResult, or None when no schema is registered."""
-    if schema_version not in (SCHEMA_2013, SCHEMA_2019):
-        return None
-    schema_obj = get_schema(schema_version, message_id)
-    if schema_obj is None and profile == JTT1078_PROFILE:
-        from .jt1078.signaling import get_extension_schema
-        schema_obj = get_extension_schema(schema_version, message_id, profile)
+    schema_obj, is_reference = _resolve_schema(schema_version, message_id, profile)
     if schema_obj is None:
         return None
+    effective_profile = (JTT1078_PROFILE if is_reference else
+                         ("core" if profile == "auto" else profile))
     return decode_schema(schema_obj, body, version=schema_version,
-                         profile=profile, message_id=message_id,
+                         profile=effective_profile, message_id=message_id,
                          base_offset=base_offset, envelope=envelope)
 
 
@@ -138,6 +156,17 @@ def _finalize_808(env: EnvelopeResult, profile: str, *, source_id: int):
         f.summary = f"帧有效；消息体未支持（0x{h.message_id:04X}）"
         f.metadata.pop("wire_map", None)
         return f
+    # Under the auto profile a 1078 draft-signalling body is a per-frame
+    # reference fallback only: it is labelled as reference, and never becomes
+    # the authoritative core interpretation for IDs the 808 registry knows.
+    _, is_reference = _resolve_schema(schema_version, h.message_id, profile)
+    if is_reference and profile == "auto":
+        f.add(info(REFERENCE_ONLY, REFERENCE_NOTE, "profile"))
+        if f.envelope == "jt808-2019":
+            f.add(info(EXPERIMENTAL_COMBINATION,
+                       "1078 报批稿承载于 2019 新版信封：工程兼容试验，不是标准符合性结论",
+                       "profile"))
+        f.metadata["reference_fallback"] = True
     f.message_name = result.name
     f.body_status = result.status
     for d in result.diagnostics:
@@ -378,9 +407,15 @@ def decode_sources(sources, *, protocol="auto", version="auto", profile="core"):
             f.summary = "JT808 帧有效"
     # Profile label propagation for legacy/ambiguous frames is not applicable;
     # for 808 frames that fail before finalization, set profile for clarity.
+    # Under profile="auto" a frame that fell back to the 1078 draft signalling
+    # table stays labelled as reference so the fallback is never mistaken for
+    # core 808 semantics.
     for f in report.frames:
         if f.protocol == "jt808" or f.envelope.startswith("jt808"):
-            f.schema_profile = profile
+            if profile == "auto" and f.metadata.get("reference_fallback"):
+                f.schema_profile = JTT1078_PROFILE
+            else:
+                f.schema_profile = profile
     if not report.frames:
         report.exit_code = 2
         report.headline = "未识别出任何候选帧"

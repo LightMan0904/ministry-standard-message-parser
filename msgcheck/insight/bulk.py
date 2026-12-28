@@ -1,4 +1,4 @@
-"""V0.9.2 record-isolated analysis and bulk overview for real RTF/log files.
+"""V0.9.3 record-isolated analysis and bulk overview for real RTF/log files.
 
 Each logical payload record is decoded independently.  Bytes from unrelated
 records are never concatenated into a frame candidate.
@@ -288,7 +288,9 @@ def analyze_capture(cap: CaptureDocument, *, protocol="auto", version="auto",
         "integrity_fail": sum(e.integrity == INTEGRITY_FAIL for e in rep.events),
         "integrity_incomplete": sum(e.integrity not in (INTEGRITY_PASS, INTEGRITY_FAIL) for e in rep.events),
         "semantic_rich": sum(e.modeled for e in rep.events),
-        "structural_only": sum(e.integrity == INTEGRITY_PASS and not e.modeled for e in rep.events),
+        "semantic_reference": sum(e.semantic_level == "reference" for e in rep.events),
+        "structural_only": sum(e.integrity == INTEGRITY_PASS and not e.modeled
+                               and e.semantic_level != "reference" for e in rep.events),
         "relations_confirmed": len(rep.relations),
         "unknown_occurrences": sum(g["count"] for g in rep.unknown_groups),
         "unknown_types": len(rep.unknown_groups),
