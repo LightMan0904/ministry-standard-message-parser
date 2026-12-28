@@ -113,7 +113,7 @@ class _Builder:
                 elif d.code in (REFERENCE_ONLY,
                                 EXPERIMENTAL_COMBINATION):
                     ev.gaps.append(d.message)
-            if f.integrity != INTEGRITY_PASS or f.body_status != BODY_FULL:
+            if ev.integrity != INTEGRITY_PASS or f.body_status != BODY_FULL:
                 ev.gaps.extend([d.message for d in f.diagnostics if d.severity == "error"])
                 if f.integrity == INTEGRITY_PASS and f.body_status != BODY_FULL:
                     self.add_unknown(
@@ -136,6 +136,16 @@ class _Builder:
                 ev.modeled = True
                 ev.semantic_level = "rich"
                 decode_general_ack(ev, f)
+            elif ev.message_id in self._reference_ids():
+                # 1078 report-for-approval signalling: draft reference semantics
+                # only.  Never core facts; readings are reference observations.
+                ev.kind = f"reference.{ev.message_id:04x}"
+                ev.modeled = False
+                ev.semantic_level = "reference"
+                from .reference import decode_reference_signal
+                decode_reference_signal(ev, f)
+                if not any("1078" in g for g in ev.gaps):
+                    ev.gaps.append("1078 报批稿参考语义（非正式标准符合性）")
             elif ev.message_id in self._registered_ids(schema_version):
                 ev.kind = f"message.{ev.message_id:04x}"
                 ev.modeled = False
@@ -143,6 +153,10 @@ class _Builder:
             else:
                 ev.kind = f"message.{ev.message_id:04x}"
                 ev.gaps.append("未收录消息ID或当前口径不支持其语义解释")
+
+    def _reference_ids(self) -> frozenset[int]:
+        from ..jt1078.signaling import NEW_MESSAGE_IDS
+        return NEW_MESSAGE_IDS
 
     def _registered_ids(self, schema_version):
         from ..jt808.schemas import REGISTRY
@@ -187,6 +201,10 @@ class _Builder:
                         "extension.not_modeled", f"附加项 0x{tag:02X} 尚未配置业务摘要",
                         f"值 {ext.get('value_hex', '') or '（空）'}；结构层已保留，当前首屏不猜其业务含义。",
                         [ev.frame_index], refs, "unmodeled", "可在字段明细查看原始值。")
+            if (ev.integrity == INTEGRITY_PASS and ev.semantic_level == "reference"):
+                # 1078 draft reference readings are generated already; this is
+                # not an unexplained structural-only gap.
+                continue
             if ev.integrity == INTEGRITY_PASS and not ev.modeled:
                 if ev.body_status == BODY_FULL:
                     code, title = "semantic.not_modeled", f"{ev.label}仅有结构解码"
@@ -332,6 +350,7 @@ class _Builder:
             "integrity_incomplete": sum(e.integrity == INTEGRITY_INCOMPLETE for e in r.events),
             "integrity_ambiguous": sum(e.integrity == INTEGRITY_AMBIGUOUS for e in r.events),
             "semantic_rich": sum(e.semantic_level == "rich" for e in r.events),
+            "semantic_reference": sum(e.semantic_level == "reference" for e in r.events),
             "semantic_structural_only": sum(e.semantic_level == "structural_only" for e in r.events),
             "semantic_unparsed": sum(e.semantic_level == "unparsed" for e in r.events),
             "relations_confirmed": sum(x.status == "confirmed" for x in r.relations),
@@ -368,6 +387,8 @@ class _Builder:
             parts.append(f"{cov['unknowns']} 项内容需进一步解释")
         if cov["findings_attention"]:
             parts.append(f"{cov['findings_attention']} 项需注意")
+        if cov["semantic_reference"]:
+            parts.append(f"{cov['semantic_reference']} 帧按 1078 报批稿参考语义")
         r.headline = "；".join(parts) + "。"
         return r
 

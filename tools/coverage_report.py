@@ -127,7 +127,7 @@ def build():
             "protocol": "jt1078-draft", "version": "2016-draft", "message_id": f"0x{mid:04X}",
             "name": schema_obj.name, "direction": direction(mid),
             "profile": "jt1078-signal", "status": "implemented_reference",
-            "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+            "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
             "test_module": "tests.test_jt1078_signaling", "implementation": "signaling",
         })
     return entries

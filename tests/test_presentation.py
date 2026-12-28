@@ -174,9 +174,11 @@ class PresentationTests(unittest.TestCase):
              6: "ok", 7: "attention", 8: "ok", 9: "attention",
              10: "structural", 11: "fail"})
         self.assertEqual(STATUS_TEXT, {"ok": "完整", "attention": "注意",
-                                       "fail": "校验失败", "structural": "仅结构"})
+                                       "fail": "校验失败", "structural": "仅结构",
+                                       "reference": "参考"})
         self.assertEqual(STATUS_RANK,
-                         {"fail": 0, "attention": 1, "structural": 2, "ok": 3})
+                         {"fail": 0, "attention": 1, "structural": 2,
+                          "reference": 3, "ok": 4})
         self.assertEqual(DIRECTION_TEXT,
                          {"terminal_to_platform": "终端→平台",
                           "platform_to_terminal": "平台→终端", "unknown": "—"})

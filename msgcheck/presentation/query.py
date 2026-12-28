@@ -20,6 +20,7 @@ STATUS_QUERY_ALIASES = {
     "注意": "attention", "需注意": "attention", "attention": "attention",
     "完整": "ok", "完整通过": "ok", "ok": "ok",
     "仅结构": "structural", "仅结构解码": "structural", "structural": "structural",
+    "参考": "reference", "参考语义": "reference", "reference": "reference",
     "未定位": "unlocated", "unlocated": "unlocated",
     "报警": "alarm", "报警位": "alarm", "alarm": "alarm",
 }

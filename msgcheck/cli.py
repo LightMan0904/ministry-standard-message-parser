@@ -46,8 +46,9 @@ def build_parser():
                     help="信封/定界协议；auto 两种都验证，均成立时报歧义")
     ap.add_argument("--version", choices=["auto", "2013", "2019"], default="auto",
                     help="JT808 语义版本；2013 指提供的旧版头参考文本，不代表正式编号符合性")
-    ap.add_argument("--profile", choices=["core", "jt1078-signal"], default="core",
-                    help="core 为纯 808 语义；jt1078-signal 显式启用 1078 报批稿参考档")
+    ap.add_argument("--profile", choices=["auto", "core", "jt1078-signal"], default="auto",
+                    help="auto 默认：核心 808 语义优先，仅核心未收录的消息 ID 按 1078 报批稿参考信令回退；"
+                         "core 纯 808 语义；jt1078-signal 显式启用 1078 报批稿参考档")
     ap.add_argument("--raw", action="store_true", help="把文件/stdin 当作原始字节，不做十六进制文本转换")
     ap.add_argument("-V", "--app-version", action="version",
                     version=f"{APP_NAME} V{VERSION} {PRODUCT_STAGE}")
@@ -57,7 +58,7 @@ def build_parser():
 def _validate_args(ap, args):
     if args.protocol == "legacy" and args.version != "auto":
         ap.error("--version 只用于 JT808；legacy 没有 2013/2019 版本选择")
-    if args.protocol == "legacy" and args.profile != "core":
+    if args.protocol == "legacy" and args.profile == "jt1078-signal":
         ap.error("--profile jt1078-signal 需要 JT808 信封承载，不能与 --protocol legacy 同用")
     if args.json and args.summary:
         ap.error("--json 与 --summary 不能同时使用；JSON 已包含结构化和摘要字段")

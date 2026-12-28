@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
     QTableView, QVBoxLayout, QWidget,
 )
 
-from .. import APP_NAME, PRODUCT_STAGE, VERSION
+from .. import APP_NAME, VERSION
 from ..insight.export import export_json_text
 from ..presentation import (
     EMPTY_QUERY, MetricChip, Overview, OverviewRow, Query, build_empty_chips,
@@ -22,7 +22,7 @@ from ..presentation import (
     spaced_hex_bytes, summary_tone,
 )
 from ..samples import sample_legacy_log
-from . import theme
+from . import icon, theme
 from .delegates import MessageDelegate
 from .models import MessageFilterProxy, MessageTableModel
 from .widgets import (
@@ -91,7 +91,8 @@ class WorkbenchWindow(QMainWindow):
     def __init__(self, app=None, *, controller: ParseController | None = None) -> None:
         super().__init__()
         self.qapp = app if app is not None else QApplication.instance()
-        self.setWindowTitle(f"{APP_NAME} V{VERSION} {PRODUCT_STAGE}（离线）")
+        self.setWindowTitle(f"{APP_NAME} V{VERSION}")
+        self.setWindowIcon(icon.app_icon())
         self.resize(1400, 860)
         self.setMinimumSize(1180, 720)
         self.setAcceptDrops(True)
@@ -320,8 +321,8 @@ class WorkbenchWindow(QMainWindow):
         # Status bar
         self.status_bar = StatusBar(root)
         self.status_label = self.status_bar.left_label
-        self.status_bar.right_label.setText(
-            f"{APP_NAME} V{VERSION} {PRODUCT_STAGE}")
+        self.status_bar.right_label.setText(f"{APP_NAME} V{VERSION}")
+        self.status_bar.historyClicked.connect(self.show_version_history)
         outer.addWidget(self.status_bar)
 
         # Drop overlay (child of central widget, covers the whole central area)
@@ -388,6 +389,11 @@ class WorkbenchWindow(QMainWindow):
         ctl.resultDiscarded.connect(self._on_discarded)
         ctl.failed.connect(self._on_failed)
         ctl.cancelled.connect(self._on_cancelled)
+
+    def show_version_history(self) -> None:
+        """Open the version-history dialog (status-bar right label click)."""
+        from .history import show_version_history
+        show_version_history(self)
 
     def _setup_shortcuts(self) -> None:
         self.shortcuts = {}
@@ -1462,6 +1468,10 @@ def create_application(argv=None) -> QApplication:
         pass
     app.setStyle("Fusion")
     app.setStyleSheet(theme.build_qss())
+    try:
+        app.setWindowIcon(icon.app_icon())
+    except Exception:
+        pass
     return app
 
 
@@ -1476,6 +1486,16 @@ def main(argv=None) -> int:
         ok = w.wait_for_parse(10000)
         assert ok and w.report is not None and w.proxy.rowCount() == 1
         assert APP_NAME in w.windowTitle() and f"V{VERSION}" in w.windowTitle()
+        # 0x9101 (JT/T 1078 draft real-time AV request) must decode as reference
+        from ..samples import sample_1078_9101_log
+        w.analyze_text(sample_1078_9101_log())
+        ok2 = w.wait_for_parse(10000)
+        assert ok2 and w.proxy.rowCount() == 1
+        assert w.rows[0].status == "reference", w.rows[0].status
+        assert "0x9101" in w.rows[0].message_id_text
+        # Version history must be readable (CHANGELOG bundled in frozen builds)
+        from . import changelog
+        assert changelog.load_sections(), "CHANGELOG.md not found"
         print("compact workbench smoke OK")
         w.close()
         return 0

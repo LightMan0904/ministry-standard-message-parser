@@ -30,7 +30,7 @@ EXTRA = {
     "warn_text": "#7a4a08", "danger_text": "#912018", "hex_sel": "#fdecc8",
     "hex_main": "#f7c948", "drop_bg": "rgba(37, 99, 235, 0.10)", "drop_border": "#2563eb",
     "purple_soft": "#eef0ff", "purple_border": "#c9c5f5", "skeleton_bar": "#e8ecf2",
-    "grab_bar": "#b9c1cc",
+    "grab_bar": "#b9c1cc", "icon_dot": "#ffd66b", "icon_ink": "#ffffff",
 }
 
 FONT_FAMILY = '"Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif'
@@ -41,6 +41,7 @@ STATUS_COLORS = {
     "attention": (TOKENS["warn"], TOKENS["warn-soft"], TOKENS["warn-border"]),
     "fail": (TOKENS["danger"], TOKENS["danger-soft"], TOKENS["danger-border"]),
     "structural": (TOKENS["text-2"], EXTRA["structural_bg"], TOKENS["border-soft"]),
+    "reference": (TOKENS["purple"], EXTRA["purple_soft"], EXTRA["purple_border"]),
 }
 
 SUMMARY_COLORS = {
@@ -538,6 +539,40 @@ def build_qss() -> str:
     rules.append(
         f"QToolButton#searchIcon {{ background: transparent; border: none; "
         f"color: {t['text-3']}; padding: 0 2px; }}"
+    )
+
+    # Version history dialog
+    rules.append(f"QDialog#historyDialog {{ background: {t['bg']}; }}")
+    rules.append(
+        f"QLabel#historyTitle {{ font-size: 15px; font-weight: 700; "
+        f"color: {t['text']}; }}"
+    )
+    rules.append(
+        f"QTextBrowser#historyBrowser {{ background: {t['surface']}; "
+        f"border: 1px solid {t['border']}; border-radius: 4px; "
+        f"padding: 6px 10px; color: {t['text']}; }}"
+    )
+    rules.append(
+        f"QLabel#historyNote {{ font-size: 10.5px; color: {t['text-3']}; }}"
+    )
+    rules.append(
+        f"QPushButton#historyClose {{ background: {_BTN_BG}; "
+        f"border: 1px solid {_BTN_BORDER}; border-radius: {s['radius']}px; "
+        f"padding: 3px 16px; color: {t['text']}; min-height: 24px; }}"
+    )
+    rules.append(
+        f"QPushButton#historyClose:hover {{ background: {_BTN_HOVER_BG}; "
+        f"border-color: {_BTN_HOVER_BORDER}; }}"
+    )
+    rules.append(
+        f"QLabel#statusRight:hover {{ color: {t['accent-ink']}; }}"
+    )
+    rules.append(
+        f"QTextBrowser#historyBrowser h3 {{ color: {t['text']}; }}"
+    )
+    rules.append(
+        f"QTextBrowser#historyBrowser code {{ background: {t['surface-2']}; "
+        f"color: {t['text']}; }}"
     )
 
     return "\n".join(rules) + "\n"

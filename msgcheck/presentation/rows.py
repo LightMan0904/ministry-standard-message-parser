@@ -22,9 +22,10 @@ STATUS_TEXT = {
     "attention": "注意",
     "fail": "校验失败",
     "structural": "仅结构",
+    "reference": "参考",
 }
 # Sort order for the status column: most severe first.
-STATUS_RANK = {"fail": 0, "attention": 1, "structural": 2, "ok": 3}
+STATUS_RANK = {"fail": 0, "attention": 1, "structural": 2, "reference": 3, "ok": 4}
 
 
 @dataclass(frozen=True)
@@ -61,6 +62,7 @@ class RowView:
     unknown_keys: tuple[str, ...]  # "code:label", excluding relation.*
     relation_ids: tuple[str, ...]
     search_blob: str               # lower-cased full-text search blob
+    is_reference: bool = False     # decoded by 1078 draft reference only
 
 
 def terminal_short(text: str, *, head: int = 4, tail: int = 4,
@@ -86,6 +88,13 @@ def origin_text(event: "Event") -> str:
 def key_line_text(event: "Event") -> str:
     if event.integrity != "pass":
         return "未通过完整性：" + (event.gaps[0] if event.gaps else event.integrity)
+    if event.semantic_level == "reference":
+        displays = [o.display for o in event.observations
+                    if o.prominent and o.authority == "reference"][:4]
+        if not displays:
+            displays = [o.display for o in event.observations[:3]]
+        text = "；".join(displays) if displays else "无摘要"
+        return "1078 参考：" + text
     if not event.modeled:
         return "仅结构解码，无业务摘要"
     if event.kind == "location.report":
@@ -131,6 +140,8 @@ def event_status(event: "Event", *, error_frames: set[int],
         return "fail"
     if event.frame_index in attention_frames:
         return "attention"
+    if event.semantic_level == "reference":
+        return "reference"
     if not event.modeled:
         return "structural"
     return "ok"
@@ -243,5 +254,6 @@ def build_row_views(report: "BulkReport") -> tuple[RowView, ...]:
             unknown_keys=unknown_keys,
             relation_ids=relation_ids,
             search_blob=search_blob,
+            is_reference=(e.semantic_level == "reference"),
         ))
     return tuple(rows)

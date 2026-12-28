@@ -59,6 +59,8 @@ def _origin_text(event):
 def _short_scope(ins):
     if ins.profile == "jt1078-signal":
         return "1078报批稿参考档（非正式标准符合性；2019信封承载为试验组合）"
+    if ins.profile == "auto":
+        return "auto（核心808优先；核心未收录ID按1078报批稿参考信令回退）"
     if ins.version == "2013":
         return "JT808旧版头按2013参考语义"
     return "核心标准语义（core）"
@@ -168,6 +170,11 @@ def render_brief(ins: InsightReport, *, max_events=20, max_findings=5,
                 lines.append(
                     f"    应答流水号 {by_path['ack.serial'].display} → 被应答消息ID {target}；"
                     f"结果 {by_path['ack.result'].display}。")
+        elif e.kind.startswith("reference."):
+            refs = [o for o in e.observations if o.authority == "reference"]
+            if refs:
+                lines.append("    1078 报批稿参考读数（非正式标准符合性）：" +
+                             "；".join(f"{o.label} {o.display}" for o in refs[:6]) + "。")
 
     if len(ins.events) > len(shown_events):
         lines.append(f"  …摘要仅列出前 {len(shown_events)} 帧，共 {len(ins.events)} 帧；完整证据包含全部。")

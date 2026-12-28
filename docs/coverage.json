@@ -1777,7 +1777,7 @@
       "direction": "终端→平台",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     },
@@ -1789,7 +1789,7 @@
       "direction": "终端→平台",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     },
@@ -1801,7 +1801,7 @@
       "direction": "终端→平台",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     },
@@ -1813,7 +1813,7 @@
       "direction": "终端→平台",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     },
@@ -1825,7 +1825,7 @@
       "direction": "平台→终端",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     },
@@ -1837,7 +1837,7 @@
       "direction": "平台→终端",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     },
@@ -1849,7 +1849,7 @@
       "direction": "平台→终端",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     },
@@ -1861,7 +1861,7 @@
       "direction": "平台→终端",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     },
@@ -1873,7 +1873,7 @@
       "direction": "平台→终端",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     },
@@ -1885,7 +1885,7 @@
       "direction": "平台→终端",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     },
@@ -1897,7 +1897,7 @@
       "direction": "平台→终端",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     },
@@ -1909,7 +1909,7 @@
       "direction": "平台→终端",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     },
@@ -1921,7 +1921,7 @@
       "direction": "平台→终端",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     },
@@ -1933,7 +1933,7 @@
       "direction": "平台→终端",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     },
@@ -1945,7 +1945,7 @@
       "direction": "平台→终端",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     },
@@ -1957,7 +1957,7 @@
       "direction": "平台→终端",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     },
@@ -1969,7 +1969,7 @@
       "direction": "平台→终端",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     },
@@ -1981,7 +1981,7 @@
       "direction": "平台→终端",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     },
@@ -1993,7 +1993,7 @@
       "direction": "平台→终端",
       "profile": "jt1078-signal",
       "status": "implemented_reference",
-      "notes": "报批稿参考，非正式标准符合性；仅显式profile启用",
+      "notes": "报批稿参考，非正式标准符合性；auto 默认对核心未收录 ID 回退启用，--profile jt1078-signal 显式全量启用",
       "test_module": "tests.test_jt1078_signaling",
       "implementation": "signaling"
     }

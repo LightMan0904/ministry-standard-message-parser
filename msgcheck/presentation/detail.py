@@ -116,6 +116,21 @@ def build_reading_rows(report: "BulkReport", event: "Event", *,
         gaps = event.gaps or [event.integrity]
         return tuple(ReadingRow("integrity", "完整性问题", str(g), "")
                      for g in gaps)
+    if event.semantic_level == "reference":
+        refs = [o for o in event.observations if o.authority == "reference"]
+        if not refs:
+            return (ReadingRow(
+                "item", "1078 报批稿参考",
+                "仅结构解码，本消息类型暂无参考读数；见字段明细/原始字节", ""),)
+        rows = [ReadingRow("sep", "1078 报批稿参考语义（非正式标准符合性，不覆盖核心标准事实）")]
+        for o in refs:
+            rows.append(ReadingRow(
+                "item", o.label, o.display, o.raw_hex,
+                path=o.path, group="reference", qualifier=o.qualifier,
+                obs_id=o.id,
+                decoded_span=_validated_span(o.refs, event.frame_index, field_spans),
+            ))
+        return tuple(rows)
     if not event.modeled:
         return (ReadingRow(
             "item", "业务摘要",
@@ -224,7 +239,9 @@ def build_event_detail(report: "BulkReport", event: "Event") -> EventDetail:
     readings = build_reading_rows(report, event, field_spans=field_spans)
     raw = frame.raw if frame else b""
     decoded = frame.decoded if frame else b""
-    tab_suffix = "" if (event.modeled and event.integrity == "pass") else " 仅结构"
+    tab_suffix = ("" if (event.modeled and event.integrity == "pass")
+                  else " 参考" if event.semantic_level == "reference"
+                  else " 仅结构")
     return EventDetail(
         event_id=event.id,
         frame_index=event.frame_index,

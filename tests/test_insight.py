@@ -113,7 +113,7 @@ class InsightTests(unittest.TestCase):
     def test_flagship_events_read_as_business_facts(self):
         log, req, ack = synthetic_log()
         cap, raw, ins = analyse(log)
-        self.assertEqual(VERSION, "0.9.2")
+        self.assertEqual(VERSION, "0.9.3")
         self.assertEqual(INSIGHT_SCHEMA_VERSION, 2)
         self.assertEqual(raw.exit_code, 0)
         self.assertEqual(len(ins.events), 2)
