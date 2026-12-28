@@ -2,11 +2,7 @@
 
 面向车载终端日志的离线协议消息诊断工具。读取 RTF/TXT 日志，按**逻辑记录独立解码**，把报文头、字段读数、原始字节、请求—应答关联和不确定项分开呈现，帮助测试与开发快速核对消息本身，而不是只得到一张“通过/失败”的表。
 
-> 当前版本：**[V0.9.2 重构预览](https://github.com/LightMan0904/ministry-standard-message-parser/releases/tag/v0.9.2)**。首期聚焦 JT/T 808 位置汇报、通用/平台应答及常见附加项，并提供紧凑的 PySide6 诊断工作台（搜索/筛选、拖放、快捷键、异步解析、三页联动、统一 JSON 导出）。不是正式符合性认证工具。
-
-![V0.9.2 紧凑诊断工作台预览（合成 RTF 数据）](界面预览.png)
-
-> 预览图只使用测试向量生成的合成 RTF，不含任何真实车辆、终端或平台日志。
+> 当前版本：**[V0.9.2 重构预览](https://github.com/LightMan0904/ministry-standard-message-parser/releases/tag/v0.9.2)**。首期聚焦 JT/T 808 位置汇报、通用/平台应答及常见附加项，并提供紧凑的 PySide6 诊断工作台（搜索/筛选、拖放、快捷键、异步解析、三页联动、统一 JSON 导出）。不是正式符合性认证工具。Windows 可执行程序请从 [Releases](https://github.com/LightMan0904/ministry-standard-message-parser/releases) 下载（压缩包，解压后运行 `报文校验解析工具.exe`）。
 
 ## 主要能力
 
@@ -51,11 +47,17 @@ python -B frame_check.py --help
 
 ### 启动图形工作台
 
+方式一：使用发布包（推荐，无需安装 Python）
+
+从 [Releases](https://github.com/LightMan0904/ministry-standard-message-parser/releases) 下载对应版本的 `*-windows-x64.zip`，解压后双击 `报文校验解析工具.exe`。
+
+方式二：从源码运行（需要 Python 3.12 + PySide6 6.x）
+
 ```powershell
 python -B -m msgcheck.gui_dense.app
 ```
 
-也可在当前 Windows 环境双击 `报文校验_GUI.cmd`。启动后窗口先显示，文件解析在后台线程执行（显示进度条并可取消，界面不阻塞）；只在实际核对时读取所选日志。
+启动后窗口先显示，文件解析在后台线程执行（显示进度条并可取消，界面不阻塞）；只在实际核对时读取所选日志。
 
 工作流：
 
@@ -79,7 +81,7 @@ python -B -m msgcheck.gui_dense.app
 | `Ctrl+C` | 复制当前选中行的关键读数（输入框内有选区时复制选区文本） |
 | `Ctrl+Enter` | 在粘贴框内核对粘贴内容 |
 
-打包后的可执行文件不由本仓库提交；如需发布 exe，应另行完成可信代码签名/组织白名单和干净目标机测试。
+可执行文件不提交到源码仓库，仅作为 GitHub Releases 附件发布；发布包为未签名的 PyInstaller 构建，如需对外分发，应另行完成可信代码签名/组织白名单和干净目标机测试。
 
 ## RTF 与日志输入
 
@@ -164,7 +166,7 @@ msgcheck/
     app.py                     兼容门面（转出 window 的公开入口）
 docs/                          协议基线与歧义台账、覆盖矩阵、验证记录
 tests/                         全合成离线回归、纯逻辑层与紧凑界面测试
-tools/                         覆盖统计脚本、界面预览图生成脚本
+tools/                         覆盖统计脚本
 ```
 
 ## 测试与验证
@@ -176,7 +178,6 @@ python -B -m unittest discover -s tests -t .
 ```
 
 - 回归覆盖两版 808、1078 参考、分包/转义/故障输入、旧兼容格式、RTF 合成矩阵、记录隔离防跨帧、批量总览、关联边界、纯逻辑展示层与紧凑 GUI（搜索/筛选/排序/拖放/快捷键/三页联动/异步解析/JSON 导出等价）。
-- `界面预览.png` 由仓库根目录执行 `python -B tools/make_preview.py` 在 offscreen 下加载 `tests/gui_fixtures.py` 的合成 RTF 生成（1400×860，PNG 仅保留 `IHDR/IDAT/IEND`）；可用 `--out PATH` 输出到其他路径。
 - 真实 RTF 样本只在仓库外由维护者作只读核对，不作为公开测试夹具、截图或发布内容。
 - RTF、记录隔离、界面与边界细节见 [验证与验收记录](docs/验证与验收记录.md)；版本变化见 [CHANGELOG](CHANGELOG.md)；日常操作见 [使用说明](使用说明.md)。
 - 源协议与歧义依据见 [协议基线与歧义台账](docs/协议基线与歧义台账.md) 和 [协议覆盖矩阵](docs/覆盖矩阵.md)。
@@ -184,7 +185,8 @@ python -B -m unittest discover -s tests -t .
 ## 版本与发布
 
 - 全部版本与更新说明见 [Releases](https://github.com/LightMan0904/ministry-standard-message-parser/releases)，逐版本要点见 [CHANGELOG](CHANGELOG.md)。
-- 当前发布为源码归档（GitHub 自动生成的 Source code zip/tar.gz），不附带打包 exe 或签名产物；如需发布 exe，应另行完成可信代码签名/组织白名单和干净目标机测试。
+- 每个 Release 提供 **Windows 可执行程序**（`*-windows-x64.zip`，解压即用，自带 Python/PySide6 运行时）以及对应的 GitHub 自动源码归档；可执行文件不提交到源码仓库。
+- 可执行程序为未签名的 PyInstaller 构建（`onedir`/`windowed`），首次运行可能触发 SmartScreen/企业策略提示；正式对外分发前应完成可信代码签名/组织白名单和干净目标机测试。
 - 本仓库为公开源码预览，未附单独的开源许可证或正式支持承诺。
 
 ## 隐私与贡献
