@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
-"""图形界面入口：V0.9.0 PySide6 本地诊断工作台。
+"""图形界面入口：PySide6 本地诊断工作台。
 
-核心解码/摘要不依赖 Qt；只有本入口与 msgcheck.gui_qt 使用 PySide6。
-旧 Tk 字段窗口已退役。
+核心解码/摘要不依赖 Qt；只有本入口与 msgcheck.gui_dense 使用 PySide6。
 """
 from __future__ import annotations
 
@@ -22,9 +21,14 @@ def _launch():
             import traceback
             detail += "\n" + traceback.format_exc(limit=6)
         try:
+            from msgcheck import APP_NAME, PRODUCT_STAGE, VERSION
+            title = f"{APP_NAME} V{VERSION} {PRODUCT_STAGE}"
+        except Exception:
+            title = "报文校验解析工具"
+        try:
             from PySide6.QtWidgets import QApplication, QMessageBox
             app = QApplication.instance() or QApplication(sys.argv[:1])
-            QMessageBox.critical(None, "报文校验解析工具 V0.9.0", "启动失败：" + detail)
+            QMessageBox.critical(None, title, "启动失败：" + detail)
         except Exception:
             pass
         sys.stderr.write(detail + "\n")

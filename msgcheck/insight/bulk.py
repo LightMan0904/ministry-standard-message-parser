@@ -1,4 +1,4 @@
-"""V0.9.1 record-isolated analysis and bulk overview for real RTF/log files.
+"""V0.9.2 record-isolated analysis and bulk overview for real RTF/log files.
 
 Each logical payload record is decoded independently.  Bytes from unrelated
 records are never concatenated into a frame candidate.
@@ -391,5 +391,5 @@ def render_bulk_brief(rep: BulkReport) -> str:
                 lines.append(f"  {label}：{g['count']} 次")
         if len(rep.unknown_groups) > 16:
             lines.append(f"  …另有 {len(rep.unknown_groups)-16} 类，界面/JSON可查全量。")
-    lines += ["", "提示：完整逐帧读数、字段明细、原始字节请在 V0.9.1 工作台或导出证据查看。"]
+    lines += ["", f"提示：完整逐帧读数、字段明细、原始字节请在 V{VERSION} 工作台或导出证据查看。"]
     return "\n".join(lines) + "\n"

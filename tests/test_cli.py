@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 
+from msgcheck import VERSION
 from tests.builders import frame808
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,7 +44,7 @@ class CliContractTests(unittest.TestCase):
         obj = json.loads(rj.stdout.decode("utf-8"))
         # Default JSON is the new semantic contract; raw v1 stays available.
         self.assertEqual(obj["schema_version"], 2)
-        self.assertEqual(obj["tool"]["version"], "0.9.1")
+        self.assertEqual(obj["tool"]["version"], VERSION)
         self.assertEqual(obj["events"][0]["integrity"], "pass")
         self.assertEqual(obj["events"][0]["modeled"], False)  # heartbeat: structural only in v0.9.0
         raw_v1 = obj["evidence"]["raw_report"]
@@ -62,7 +63,7 @@ class CliContractTests(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         out = r.stdout.decode("utf-8")
         self.assertIn("异或校验计算", out)
-        self.assertIn("V0.9.1", out)
+        self.assertIn(f"V{VERSION}", out)
         self.assertIn("0/1 帧完整通过", out)
         self.assertIn("1 项确定错误", out)
         detail = run_cli(["--detail", "--protocol", "jt808", frame808(0x0002, b"", bad_checksum=True).hex()])
@@ -118,7 +119,7 @@ class CliContractTests(unittest.TestCase):
         v = run_cli(["--app-version"])
         self.assertEqual(v.returncode, 0)
         self.assertIn("报文校验解析工具", v.stdout.decode("utf-8"))
-        self.assertIn("V0.9.1", v.stdout.decode("utf-8"))
+        self.assertIn(f"V{VERSION}", v.stdout.decode("utf-8"))
 
     def test_default_brief_is_human_first_on_old_format(self):
         from msgcheck.samples import sample_legacy_log
@@ -126,7 +127,7 @@ class CliContractTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0)
         out = r.stdout.decode("utf-8")
         self.assertIn("核对摘要", out)
-        self.assertIn("V0.9.1", out)
+        self.assertIn(f"V{VERSION}", out)
         self.assertIn("仅结构解码", out)
         self.assertIn("私有格式命令/反馈包", out)
         self.assertNotIn("解码后帧内偏移", out)

@@ -1,5 +1,6 @@
 import unittest
 
+from msgcheck import VERSION
 from msgcheck.capture import capture_from_bytes, capture_from_text
 from msgcheck.insight.bulk import analyze_capture, render_bulk_brief
 from msgcheck.rtf import decode_rtf, looks_like_rtf
@@ -73,7 +74,7 @@ class RecordIsolationBulkTests(unittest.TestCase):
         self.assertEqual(len(rep.relations), 1)
         self.assertEqual(rep.exit_code, 0)
         brief = render_bulk_brief(rep)
-        self.assertIn("V0.9.1", brief)
+        self.assertIn(f"V{VERSION}", brief)
         self.assertIn("2/2 帧完整通过", brief)
         self.assertIn("1 组应答字段匹配", brief)
         self.assertLess(len(brief), 1800)

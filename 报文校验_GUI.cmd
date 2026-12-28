@@ -1,7 +1,7 @@
 @echo off
 rem ============================================================
 rem  Offline frame validator - GUI launcher (ASCII only)
-rem  Starts the tkinter window without a console when pythonw exists.
+rem  Starts the PySide6 workbench without console when pythonw exists.
 rem  You can drag a .txt capture onto this file to open it.
 rem ============================================================
 chcp 65001 >nul 2>nul

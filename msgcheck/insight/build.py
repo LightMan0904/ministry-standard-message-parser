@@ -185,12 +185,12 @@ class _Builder:
                 elif ext["kind"] == "known_unmodeled":
                     self.add_unknown(
                         "extension.not_modeled", f"附加项 0x{tag:02X} 尚未配置业务摘要",
-                        f"值 {ext.get('value_hex', '') or '（空）'}；结构层已保留，V0.9.0 首屏不猜其业务含义。",
+                        f"值 {ext.get('value_hex', '') or '（空）'}；结构层已保留，当前首屏不猜其业务含义。",
                         [ev.frame_index], refs, "unmodeled", "可在字段明细查看原始值。")
             if ev.integrity == INTEGRITY_PASS and not ev.modeled:
                 if ev.body_status == BODY_FULL:
                     code, title = "semantic.not_modeled", f"{ev.label}仅有结构解码"
-                    detail = ("该消息类型已完成帧/字段结构解码，但 V0.9.0 尚未配置业务读数规格；"
+                    detail = ("该消息类型已完成帧/字段结构解码，但当前版本尚未配置业务读数规格；"
                               "不会编造关键读数。")
                 else:
                     code, title = "semantic.not_modeled", f"{ev.label}未配置业务语义且原始保留"
